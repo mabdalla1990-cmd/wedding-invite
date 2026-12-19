@@ -19,8 +19,10 @@
       --text-dark: #2f1b1d;
       --text-muted: #6c5759;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
     body {
       font-family: 'Tajawal', sans-serif;
       background-color: var(--cream);
@@ -28,29 +30,55 @@
       line-height: 1.7;
       overflow-x: hidden;
     }
+
+    /* شاشة الظرف التفاعلي */
     .envelope-screen {
-      position: fixed; inset: 0;
+      position: fixed;
+      inset: 0;
       background: radial-gradient(circle at top, #541d23 0%, #2d1417 100%);
-      display: flex; align-items: center; justify-content: center;
-      z-index: 1000; padding: 20px;
-      transition: opacity 0.8s ease, visibility 0.8s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
-    .envelope-screen.opened { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .envelope-screen.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      display: none;
+    }
+
     .envelope-card {
-      position: relative; width: 100%; max-width: 460px;
-      background: var(--cream-soft); border-radius: 28px; overflow: hidden;
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      background: var(--cream-soft);
+      border-radius: 28px;
+      overflow: hidden;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
-      text-align: center; padding: 50px 28px 42px; border: 2px solid var(--gold);
+      text-align: center;
+      padding: 50px 28px 42px;
+      border: 2px solid var(--gold);
     }
+
     .envelope-flap {
-      position: absolute; top: 0; left: 0; right: 0; height: 170px;
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 170px;
       background: linear-gradient(135deg, #ebd7b3 0%, #d9bd8c 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%); z-index: 1;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      z-index: 1;
+      pointer-events: none;
     }
+
     .envelope-content { position: relative; z-index: 2; }
     .env-subtitle { font-size: 0.95rem; color: var(--text-dark); font-weight: 700; margin-bottom: 6px; }
     .env-names { font-family: 'Amiri', serif; font-size: 2.5rem; color: var(--burgundy-dark); line-height: 1.2; margin-bottom: 18px; }
     .env-names span { color: var(--gold); font-size: 1.6rem; margin: 0 6px; }
+
     .wax-seal {
       width: 132px; height: 132px; margin: 0 auto 24px; border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #8e1f2a 0%, var(--burgundy) 70%, var(--burgundy-dark) 100%);
@@ -58,9 +86,11 @@
       box-shadow: 0 12px 26px rgba(107, 20, 28, 0.4), inset 0 0 0 4px rgba(201, 164, 97, 0.35);
       display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--cream);
     }
+
     .wax-monogram { font-family: 'Amiri', serif; font-size: 2.3rem; line-height: 1.1; letter-spacing: 2px; }
     .wax-date { font-size: 0.78rem; letter-spacing: 1px; margin-top: 4px; color: var(--gold-light); }
     .env-invite-text { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 26px; }
+
     .open-btn {
       background: linear-gradient(135deg, #831d27 0%, var(--burgundy-dark) 100%);
       color: #fff; border: 2px solid var(--gold); border-radius: 999px;
@@ -68,17 +98,21 @@
       cursor: pointer; box-shadow: 0 10px 24px rgba(107, 20, 28, 0.35);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
+
     .open-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(107, 20, 28, 0.45); }
+
     .topbar {
       position: sticky; top: 0; z-index: 50;
       background: rgba(251, 245, 234, 0.94); backdrop-filter: blur(8px);
       border-bottom: 1px solid rgba(201, 164, 97, 0.4); padding: 12px 20px;
     }
+
     .topbar-inner { max-width: 780px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 10px; font-family: 'Amiri', serif; font-size: 1.5rem; font-weight: 700; color: var(--burgundy-dark); }
     .brand-icon { width: 38px; height: 38px; border-radius: 50%; background: var(--burgundy); color: var(--gold-light); display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; border: 2px solid var(--gold); }
     .brand span { color: var(--gold); }
     .top-actions { display: flex; gap: 8px; }
+
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 10px 22px; border-radius: 999px; font-family: inherit; font-size: 0.95rem;
@@ -88,7 +122,9 @@
     .btn:hover { transform: translateY(-2px); }
     .btn-primary { background: linear-gradient(135deg, #831d27 0%, var(--burgundy-dark) 100%); color: #fff; box-shadow: 0 8px 20px rgba(107, 20, 28, 0.25); }
     .btn-outline { background: var(--cream-soft); color: var(--burgundy-dark); border: 1.5px solid var(--gold); }
+
     .container { max-width: 720px; margin: 0 auto; padding: 36px 20px 80px; text-align: center; }
+
     .hero-emblem {
       width: 210px; height: 210px; margin: 0 auto 30px; border-radius: 26px;
       background: linear-gradient(145deg, #841b25 0%, var(--burgundy-dark) 100%);
@@ -97,10 +133,12 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       color: var(--cream); position: relative;
     }
+
     .hero-emblem::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(231, 211, 173, 0.45); border-radius: 18px; pointer-events: none; }
     .emblem-letters { font-family: 'Amiri', serif; font-size: 3.4rem; line-height: 1.1; color: var(--gold-light); }
     .emblem-date { font-size: 0.9rem; letter-spacing: 2px; margin-top: 8px; color: var(--cream); }
     .quran-verse { font-family: 'Amiri', serif; font-size: 1.75rem; line-height: 1.9; color: var(--burgundy-dark); margin-bottom: 22px; }
+
     .families-card {
       background: var(--cream-soft); border: 1.5px solid var(--gold); border-radius: 22px;
       padding: 22px 24px; margin: 0 auto 24px; box-shadow: 0 10px 26px rgba(107, 20, 28, 0.08);
@@ -111,9 +149,11 @@
     .invite-lead { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 8px; }
     .couple-title { font-family: 'Amiri', serif; font-size: 3.2rem; color: var(--burgundy-dark); line-height: 1.2; margin-bottom: 18px; }
     .couple-title span { color: var(--gold); font-size: 2.2rem; margin: 0 10px; }
+
     .divider { width: 140px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 18px auto 26px; position: relative; }
     .divider::after { content: "✦"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--cream); padding: 0 10px; color: var(--burgundy); font-size: 1rem; }
     .warm-note { font-size: 1.12rem; color: var(--text-dark); max-width: 580px; margin: 0 auto 30px; }
+
     .datetime-card {
       background: var(--cream-soft); border: 1.5px solid var(--gold-light); border-radius: 22px;
       padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;
@@ -124,6 +164,7 @@
     .dt-label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px; }
     .dt-value { font-size: 1.15rem; font-weight: 700; color: var(--burgundy-dark); }
     .action-stack { display: flex; flex-direction: column; gap: 12px; max-width: 340px; margin: 0 auto 48px; }
+
     .countdown-section {
       background: linear-gradient(180deg, rgba(231, 211, 173, 0.25) 0%, rgba(251, 245, 234, 0.6) 100%);
       border-top: 1px solid var(--gold-light); border-bottom: 1px solid var(--gold-light);
@@ -136,11 +177,13 @@
     .cd-box { background: var(--cream-soft); border: 1.5px solid var(--gold-light); border-radius: 18px; padding: 18px 8px; box-shadow: 0 8px 20px rgba(107, 20, 28, 0.06); }
     .cd-num { font-family: 'Amiri', serif; font-size: 2.2rem; font-weight: 700; color: var(--burgundy-dark); line-height: 1.1; }
     .cd-label { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; }
+
     .venue-card { background: var(--cream-soft); border: 1.5px solid var(--gold-light); border-radius: 26px; padding: 34px 24px; box-shadow: 0 14px 34px rgba(107, 20, 28, 0.08); }
     .venue-badge { display: inline-block; background: rgba(107, 20, 28, 0.08); color: var(--burgundy-dark); padding: 6px 18px; border-radius: 999px; font-size: 0.9rem; font-weight: 700; margin-bottom: 14px; }
     .venue-name { font-family: 'Amiri', serif; font-size: 2.1rem; color: var(--burgundy-dark); margin-bottom: 6px; }
     .venue-address { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 24px; }
     .venue-actions { display: flex; flex-direction: column; gap: 12px; max-width: 320px; margin: 0 auto 24px; }
+
     .map-banner {
       background: linear-gradient(135deg, #f3e8d2 0%, #e9d7b6 100%);
       border: 1px solid var(--gold); border-radius: 18px; padding: 26px 20px;
@@ -148,7 +191,9 @@
     }
     .map-banner:hover { transform: translateY(-2px); }
     .map-pin { width: 52px; height: 52px; margin: 0 auto 10px; border-radius: 50%; background: var(--cream-soft); border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+
     footer { text-align: center; padding: 24px 16px 40px; color: var(--text-muted); font-size: 0.92rem; }
+
     .audio-fab {
       position: fixed; bottom: 22px; left: 22px; z-index: 90;
       width: 54px; height: 54px; border-radius: 50%;
@@ -159,11 +204,13 @@
     }
     .audio-fab:hover { transform: scale(1.06); }
     .audio-fab.playing { animation: pulse-ring 1.8s infinite; }
+
     @keyframes pulse-ring {
       0% { box-shadow: 0 0 0 0 rgba(201, 164, 97, 0.65); }
       70% { box-shadow: 0 0 0 16px rgba(201, 164, 97, 0); }
       100% { box-shadow: 0 0 0 0 rgba(201, 164, 97, 0); }
     }
+
     .toast {
       position: fixed; bottom: 28px; right: 50%;
       transform: translateX(50%) translateY(100px);
@@ -173,6 +220,7 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3); white-space: nowrap;
     }
     .toast.show { transform: translateX(50%) translateY(0); opacity: 1; }
+
     @media (max-width: 560px) {
       .datetime-card { grid-template-columns: 1fr; }
       .dt-item:first-child { border-left: none; border-bottom: 1px solid var(--gold-light); padding-bottom: 14px; }
@@ -182,10 +230,12 @@
   </style>
 </head>
 <body>
-  <audio id="weddingAudio" loop preload="auto">
+
+  <audio id="weddingAudio" loop preload="metadata">
     <source src="wedding-audio.mp3" type="audio/mpeg" />
     <source src="%D9%84%D9%88%20%D8%B4%D9%81%D8%AA%D9%88%D9%87%D8%A7.mp3" type="audio/mpeg" />
   </audio>
+
   <div class="envelope-screen" id="envelopeScreen">
     <div class="envelope-card">
       <div class="envelope-flap"></div>
@@ -197,25 +247,34 @@
           <div class="wax-date">06 · 01 · 2027</div>
         </div>
         <p class="env-invite-text">يسرّنا دعوتكم لمشاركتنا فرحة العمر</p>
-        <button class="open-btn" id="openInviteBtn">افتح الدعوة ←</button>
+        <button type="button" class="open-btn" id="openInviteBtn">افتح الدعوة ←</button>
       </div>
     </div>
   </div>
+
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand"><span class="brand-icon">♥</span> يزيد <span>&amp;</span> آلاء</div>
+      <div class="brand">
+        <span class="brand-icon">♥</span>
+        يزيد <span>&amp;</span> آلاء
+      </div>
       <div class="top-actions">
         <a href="#" id="whatsappShareBtn" class="btn btn-outline" target="_blank" rel="noopener">واتساب</a>
-        <button id="copyShareBtn" class="btn btn-primary">مشاركة الدعوة</button>
+        <button type="button" id="copyShareBtn" class="btn btn-primary">مشاركة الدعوة</button>
       </div>
     </div>
   </header>
+
   <main class="container">
     <div class="hero-emblem">
       <div class="emblem-letters">ي و آ</div>
       <div class="emblem-date">06 · 01 · 2027</div>
     </div>
-    <p class="quran-verse">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p>
+
+    <p class="quran-verse">
+      ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
+    </p>
+
     <div class="families-card">
       <p class="families-label">تتشرف عائلتا</p>
       <div class="families-names">
@@ -224,19 +283,33 @@
         <span>آل حمزة الصديق علي</span>
       </div>
     </div>
+
     <p class="invite-lead">بدعوتكم بكل الحب والسرور لحضور حفل زفاف</p>
     <h2 class="couple-title">يزيد <span>&amp;</span> آلاء</h2>
+
     <div class="divider"></div>
-    <p class="warm-note">تكتمل فرحتنا وتزدان ليلتنا بحضوركم ومشاركتكم لنا هذه اللحظات السعيدة، سائلين الله أن يديم الأفراح في دياركم.</p>
+
+    <p class="warm-note">
+      تكتمل فرحتنا وتزدان ليلتنا بحضوركم ومشاركتكم لنا هذه اللحظات السعيدة، سائلين الله أن يديم الأفراح في دياركم.
+    </p>
+
     <div class="datetime-card">
-      <div class="dt-item"><div class="dt-label">التاريخ</div><div class="dt-value">الأربعاء، 6 يناير 2027 م</div></div>
-      <div class="dt-item"><div class="dt-label">الوقت · بتوقيت القاهرة</div><div class="dt-value">الساعة 8:00 مساءً</div></div>
+      <div class="dt-item">
+        <div class="dt-label">التاريخ</div>
+        <div class="dt-value">الأربعاء، 6 يناير 2027 م</div>
+      </div>
+      <div class="dt-item">
+        <div class="dt-label">الوقت · بتوقيت القاهرة</div>
+        <div class="dt-value">الساعة 8:00 مساءً</div>
+      </div>
     </div>
+
     <div class="action-stack">
       <a href="#" id="googleCalBtn" target="_blank" rel="noopener" class="btn btn-outline">أضف إلى تقويم Google</a>
-      <button id="downloadIcsBtn" class="btn btn-outline">حفظ في تقويم الهاتف</button>
+      <button type="button" id="downloadIcsBtn" class="btn btn-outline">حفظ في تقويم الهاتف</button>
       <a href="#venueSection" class="btn btn-primary">موقع القاعة والخريطة</a>
     </div>
+
     <section class="countdown-section">
       <p class="section-eyebrow">موعدنا يقترب</p>
       <h3 class="section-title">العدّ التنازلي لليلة العمر</h3>
@@ -248,17 +321,23 @@
         <div class="cd-box"><div class="cd-num" id="cdSeconds">00</div><div class="cd-label">ثانية</div></div>
       </div>
     </section>
+
     <section id="venueSection">
       <p class="section-eyebrow">المكان والوصول</p>
       <h3 class="section-title" style="margin-bottom: 20px;">موقع إقامة الحفل</h3>
+
       <div class="venue-card">
         <span class="venue-badge">قاعة الاحتفال</span>
         <h4 class="venue-name">قاعات فور سيزون | قاعة صُن</h4>
         <p class="venue-address">قاعات فور سيزون الهرم محور اللبيني</p>
+
         <div class="venue-actions">
-          <a href="https://www.google.com/maps/search/?api=1&query=%D9%82%D8%A7%D8%B9%D8%A7%D8%AA+%D9%81%D9%88%D8%B1+%D8%B3%D9%8A%D8%B2%D9%88%D9%86+%D8%A7%D9%84%D9%87%D8%B1%D9%85+%D9%85%D8%AD%D9%88%D8%B1+%D8%A7%D9%84%D9%84%D8%A8%D9%8A%D9%86%D9%8A" target="_blank" rel="noopener" class="btn btn-primary">افتح الموقع على خرائط Google</a>
-          <button id="copyAddressBtn" class="btn btn-outline">نسخ العنوان</button>
+          <a href="https://www.google.com/maps/search/?api=1&query=%D9%82%D8%A7%D8%B9%D8%A7%D8%AA+%D9%81%D9%88%D8%B1+%D8%B3%D9%8A%D8%B2%D9%88%D9%86+%D8%A7%D9%84%D9%87%D8%B1%D9%85+%D9%85%D8%AD%D9%88%D8%B1+%D8%A7%D9%84%D9%84%D8%A8%D9%8A%D9%86%D9%8A" target="_blank" rel="noopener" class="btn btn-primary">
+            افتح الموقع على خرائط Google
+          </a>
+          <button type="button" id="copyAddressBtn" class="btn btn-outline">نسخ العنوان</button>
         </div>
+
         <a href="https://www.google.com/maps/search/?api=1&query=%D9%82%D8%A7%D8%B9%D8%A7%D8%AA+%D9%81%D9%88%D8%B1+%D8%B3%D9%8A%D8%B2%D9%88%D9%86+%D8%A7%D9%84%D9%87%D8%B1%D9%85+%D9%85%D8%AD%D9%88%D8%B1+%D8%A7%D9%84%D9%84%D8%A8%D9%8A%D9%86%D9%8A" target="_blank" rel="noopener" class="map-banner">
           <div class="map-pin">📍</div>
           <strong>خريطة الوصول السريع</strong>
@@ -267,43 +346,79 @@
       </div>
     </section>
   </main>
+
   <footer>يزيد &amp; آلاء · 06 · 01 · 2027 · دامت الأفراح في دياركم</footer>
-  <button class="audio-fab" id="audioToggleBtn" aria-label="تشغيل أو إيقاف الصوت" title="تشغيل / إيقاف الصوت">🔇</button>
+
+  <button type="button" class="audio-fab" id="audioToggleBtn" aria-label="تشغيل أو إيقاف الصوت" title="تشغيل / إيقاف الصوت">🔇</button>
   <div class="toast" id="toast"></div>
+
   <script>
     const envelopeScreen = document.getElementById('envelopeScreen');
     const openInviteBtn = document.getElementById('openInviteBtn');
     const audioEl = document.getElementById('weddingAudio');
     const audioToggleBtn = document.getElementById('audioToggleBtn');
     const toastEl = document.getElementById('toast');
+
     let toastTimer;
     function showToast(message) {
+      if (!toastEl) return;
       toastEl.textContent = message;
       toastEl.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3400);
     }
+
     function updateAudioUI(isPlaying) {
+      if (!audioToggleBtn) return;
       audioToggleBtn.textContent = isPlaying ? '🔊' : '🔇';
-      audioToggleBtn.classList.toggle('playing', isPlaying);
+      audioToggleBtn.classList.toggle('playing', Boolean(isPlaying));
     }
-    async function tryPlayAudio() {
+
+    function openEnvelope() {
+      if (envelopeScreen) {
+        envelopeScreen.classList.add('opened');
+        envelopeScreen.style.display = 'none';
+      }
+    }
+
+    async function tryPlayAudio(notifyOnFail = false) {
+      if (!audioEl) {
+        updateAudioUI(false);
+        return;
+      }
       try {
-        await audioEl.play();
+        const playPromise = audioEl.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          await playPromise;
+        }
         updateAudioUI(true);
       } catch (err) {
         updateAudioUI(false);
-        showToast('اضغط على زر الصوت بالأسفل لتشغيل الموسيقى');
+        if (notifyOnFail) {
+          showToast('تعذّر تشغيل الصوت تلقائيًا؛ تحقق من وجود wedding-audio.mp3');
+        }
       }
     }
-    openInviteBtn.addEventListener('click', () => {
-      envelopeScreen.classList.add('opened');
-      tryPlayAudio();
-    });
-    audioToggleBtn.addEventListener('click', async () => {
-      if (audioEl.paused) await tryPlayAudio();
-      else { audioEl.pause(); updateAudioUI(false); }
-    });
+
+    if (openInviteBtn) {
+      openInviteBtn.addEventListener('click', () => {
+        openEnvelope();
+        tryPlayAudio(false);
+      });
+    }
+
+    if (audioToggleBtn) {
+      audioToggleBtn.addEventListener('click', async () => {
+        if (!audioEl) return;
+        if (audioEl.paused) {
+          await tryPlayAudio(true);
+        } else {
+          audioEl.pause();
+          updateAudioUI(false);
+        }
+      });
+    }
+
     const targetDate = new Date('2027-01-06T20:00:00+02:00').getTime();
     function updateCountdown() {
       const diff = Math.max(0, targetDate - Date.now());
@@ -318,10 +433,12 @@
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
     const calTitle = encodeURIComponent('حفل زفاف يزيد & آلاء');
     const calDetails = encodeURIComponent('تتشرف عائلتا آل أحمد حمدان جاد الله و آل حمزة الصديق علي بدعوتكم لحضور حفل زفاف يزيد & آلاء.');
     const calLocation = encodeURIComponent('قاعات فور سيزون | قاعة صُن - الهرم محور اللبيني');
     document.getElementById('googleCalBtn').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&dates=20270106T180000Z/20270106T220000Z&details=${calDetails}&location=${calLocation}`;
+
     document.getElementById('downloadIcsBtn').addEventListener('click', () => {
       const icsContent = [
         'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Yazeed & Alaa Wedding//AR', 'BEGIN:VEVENT',
@@ -330,8 +447,7 @@
         'DESCRIPTION:تتشرف عائلتا آل أحمد حمدان جاد الله و آل حمزة الصديق علي بدعوتكم لحضور حفل زفاف يزيد & آلاء.',
         'LOCATION:قاعات فور سيزون | قاعة صُن - الهرم محور اللبيني',
         'END:VEVENT', 'END:VCALENDAR'
-      ].join('
-');
+      ].join('\r\n');
       const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -340,17 +456,15 @@
       URL.revokeObjectURL(url);
       showToast('تم حفظ الموعد في تقويم الهاتف');
     });
-    const shareText = `دعوة زفاف خاصة
-تتشرف عائلتا آل أحمد حمدان جاد الله و آل حمزة الصديق علي بدعوتكم لحضور حفل زفاف يزيد & آلاء
-التاريخ: الأربعاء، 6 يناير 2027 م
-الوقت: الساعة 8:00 مساءً بتوقيت القاهرة
-المكان: قاعات فور سيزون | قاعة صُن - الهرم محور اللبيني
-رابط الدعوة: ${window.location.href}`;
+
+    const shareText = `دعوة زفاف خاصة\nتتشرف عائلتا آل أحمد حمدان جاد الله و آل حمزة الصديق علي بدعوتكم لحضور حفل زفاف يزيد & آلاء\nالتاريخ: الأربعاء، 6 يناير 2027 م\nالوقت: الساعة 8:00 مساءً بتوقيت القاهرة\nالمكان: قاعات فور سيزون | قاعة صُن - الهرم محور اللبيني\nرابط الدعوة: ${window.location.href}`;
     document.getElementById('whatsappShareBtn').href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+
     document.getElementById('copyShareBtn').addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(shareText); showToast('تم نسخ رسالة الدعوة للمشاركة'); }
       catch (e) { showToast('تعذّر النسخ التلقائي'); }
     });
+
     document.getElementById('copyAddressBtn').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText('قاعات فور سيزون | قاعة صُن - قاعات فور سيزون الهرم محور اللبيني');
