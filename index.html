@@ -300,7 +300,7 @@
       </div>
       <div class="dt-item">
         <div class="dt-label">الوقت · بتوقيت القاهرة</div>
-        <div class="dt-value">الساعة 2:00 ظهرًا</div>
+       <div class="dt-value">من 2:00 ظهرًا حتى 6:00 مساءً</div>
       </div>
     </div>
 
@@ -328,8 +328,8 @@
 
       <div class="venue-card">
         <span class="venue-badge">قاعة الاحتفال</span>
-        <h4 class="venue-name">صالة الماسية</h4>
-        <p class="venue-address">صالة الماسية - محور اللبيني، نزلة البطران، الهرم، الجيزة</p>
+        <h4 class="venue-name">صالة الماسة</h4>
+        <p class="venue-address">صالة الماسة - محور اللبيني، نزلة البطران، الهرم، الجيزة</p>
 
         <div class="venue-actions">
           <a href="https://maps.app.goo.gl/n1wNBQjV94cC89Wa6?g_st=iw" target="_blank" rel="noopener" class="btn btn-primary">
@@ -436,7 +436,7 @@
 
     const calTitle = encodeURIComponent('حفل زفاف يزيد & آلاء');
     const calDetails = encodeURIComponent('تتشرف عائلتا آل عز الدين عبدالرحمن احمد و آل موسي محمد احمد بدعوتكم لحضور حفل زفاف يزيد & آلاء.');
-    const calLocation = encodeURIComponent('صالة الماسية - محور اللبيني، نزلة البطران، الهرم، الجيزة');
+    const calLocation = encodeURIComponent('صالة الماسة - محور اللبيني، نزلة البطران، الهرم، الجيزة');
     document.getElementById('googleCalBtn').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&dates=20270106T120000Z/20270106T160000Z&details=${calDetails}&location=${calLocation}`;
 
     document.getElementById('downloadIcsBtn').addEventListener('click', () => {
@@ -445,7 +445,7 @@
         'DTSTART:20270106T120000Z', 'DTEND:20270106T160000Z',
         'SUMMARY:حفل زفاف يزيد & آلاء',
         'DESCRIPTION:تتشرف عائلتا آل عز الدين عبدالرحمن احمد و آل موسي محمد احمد بدعوتكم لحضور حفل زفاف يزيد & آلاء.',
-        'LOCATION:صالة الماسية - محور اللبيني، نزلة البطران، الهرم، الجيزة',
+        'LOCATION:صالة الماسة - محور اللبيني، نزلة البطران، الهرم، الجيزة',
         'END:VEVENT', 'END:VCALENDAR'
       ].join('\r\n');
       const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
@@ -457,7 +457,7 @@
       showToast('تم حفظ الموعد في تقويم الهاتف');
     });
 
-    const shareText = `دعوة زفاف خاصة\nتتشرف عائلتا آل عز الدين عبدالرحمن احمد و آل موسي محمد احمد بدعوتكم لحضور حفل زفاف يزيد & آلاء\nالتاريخ: الأربعاء، 6 يناير 2027 م\nالوقت: الساعة 2:00 ظهرًا بتوقيت القاهرة\nالمكان: صالة الماسية - محور اللبيني، نزلة البطران، الهرم، الجيزة\nالخريطة: https://maps.app.goo.gl/n1wNBQjV94cC89Wa6?g_st=iw\nرابط الدعوة: ${window.location.href}`;
+    const shareText = `دعوة زفاف خاصة\nتتشرف عائلتا آل عز الدين عبدالرحمن احمد و آل موسي محمد احمد بدعوتكم لحضور حفل زفاف يزيد & آلاء\nالتاريخ: الأربعاء، 6 يناير 2027 م\nالوقت: الساعة 2:00 ظهرًا حتى الساعة 6:00 مساء بتوقيت القاهرة\nالمكان: صالة الماسة - محور اللبيني، نزلة البطران، الهرم، الجيزة\nالخريطة: https://maps.app.goo.gl/n1wNBQjV94cC89Wa6?g_st=iw\nرابط الدعوة: ${window.location.href}`;
     document.getElementById('whatsappShareBtn').href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 
     document.getElementById('copyShareBtn').addEventListener('click', async () => {
@@ -467,7 +467,7 @@
 
     document.getElementById('copyAddressBtn').addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText('صالة الماسية - محور اللبيني، نزلة البطران، الهرم، الجيزة');
+        await navigator.clipboard.writeText('صالة الماسة - محور اللبيني، نزلة البطران، الهرم، الجيزة');
         showToast('تم نسخ عنوان القاعة بنجاح');
       } catch (e) { showToast('تعذّر نسخ العنوان'); }
     });
