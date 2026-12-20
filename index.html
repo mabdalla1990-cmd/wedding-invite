@@ -361,4 +361,116 @@
 
     let toastTimer;
     function showToast(message) {
-      if (!toastEl)
+      if (!toastEl) return;
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3400);
+    }
+
+    function updateAudioUI(isPlaying) {
+      if (!audioToggleBtn) return;
+      audioToggleBtn.textContent = isPlaying ? '🔊' : '🔇';
+      audioToggleBtn.classList.toggle('playing', Boolean(isPlaying));
+    }
+
+    function openEnvelope() {
+      if (envelopeScreen) {
+        envelopeScreen.classList.add('opened');
+        envelopeScreen.style.display = 'none';
+      }
+    }
+
+    async function tryPlayAudio(notifyOnFail = false) {
+      if (!audioEl) {
+        updateAudioUI(false);
+        return;
+      }
+      try {
+        const playPromise = audioEl.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          await playPromise;
+        }
+        updateAudioUI(true);
+      } catch (err) {
+        updateAudioUI(false);
+        if (notifyOnFail) {
+          showToast('تعذّر تشغيل الصوت تلقائيًا؛ تحقق من وجود wedding-audio.mp3');
+        }
+      }
+    }
+
+    if (openInviteBtn) {
+      openInviteBtn.addEventListener('click', () => {
+        openEnvelope();
+        tryPlayAudio(false);
+      });
+    }
+
+    if (audioToggleBtn) {
+      audioToggleBtn.addEventListener('click', async () => {
+        if (!audioEl) return;
+        if (audioEl.paused) {
+          await tryPlayAudio(true);
+        } else {
+          audioEl.pause();
+          updateAudioUI(false);
+        }
+      });
+    }
+
+    const targetDate = new Date('2027-01-06T14:00:00+02:00').getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, targetDate - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const calTitle = encodeURIComponent('حفل زفاف يزيد & آلاء');
+    const calDetails = encodeURIComponent('تتشرف عائلتا ال احمد حمدان جاد الله / ال عزالدين عبدالرحمن احمد و ال حمزة الصديق علي / ال موسي محمد احمد بدعوتكم لحضور حفل زفاف يزيد & آلاء.');
+    const calLocation = encodeURIComponent('صالة الماسة - محور اللبيني، نزلة البطران، الهرم، الجيزة');
+    document.getElementById('googleCalBtn').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&dates=20270106T120000Z/20270106T160000Z&details=${calDetails}&location=${calLocation}`;
+
+    document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+      const icsContent = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Yazeed & Alaa Wedding//AR', 'BEGIN:VEVENT',
+        'DTSTART:20270106T120000Z', 'DTEND:20270106T160000Z',
+        'SUMMARY:حفل زفاف يزيد & آلاء',
+        'DESCRIPTION:تتشرف عائلتا ال احمد حمدان جاد الله / ال عزالدين عبدالرحمن احمد و ال حمزة الصديق علي / ال موسي محمد احمد بدعوتكم لحضور حفل زفاف يزيد & آلاء.',
+        'LOCATION:صالة الماسة - محور اللبيني، نزلة البطران، الهرم، الجيزة',
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'yazeed-alaa-wedding.ics';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('تم حفظ الموعد في تقويم الهاتف');
+    });
+
+    const shareText = `دعوة زفاف خاصة\nتتشرف عائلتا ال احمد حمدان جاد الله / ال عزالدين عبدالرحمن احمد و ال حمزة الصديق علي / ال موسي محمد احمد بدعوتكم لحضور حفل زفاف يزيد & آلاء\nالتاريخ: الأربعاء، 6 يناير 2027 م\nالوقت: من 2:00 ظهرًا حتى 6:00 مساءً بتوقيت القاهرة\nالمكان: صالة الماسة - محور اللبيني، نزلة البطران، الهرم، الجيزة\nالخريطة: https://maps.app.goo.gl/n1wNBQjV94cC89Wa6?g_st=iw\nرابط الدعوة: ${window.location.href}`;
+    document.getElementById('whatsappShareBtn').href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+
+    document.getElementById('copyShareBtn').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(shareText); showToast('تم نسخ رسالة الدعوة للمشاركة'); }
+      catch (e) { showToast('تعذّر النسخ التلقائي'); }
+    });
+
+    document.getElementById('copyAddressBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('صالة الماسة - محور اللبيني، نزلة البطران، الهرم، الجيزة');
+        showToast('تم نسخ عنوان القاعة بنجاح');
+      } catch (e) { showToast('تعذّر نسخ العنوان'); }
+    });
+  </script>
+</body>
+</html>
